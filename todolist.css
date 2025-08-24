@@ -1,0 +1,216 @@
+/* Importation d'une police Google Fonts pour une meilleure esthétique */
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Styles généraux pour le corps de la page */
+body {
+    font-family: 'Inter', sans-serif;
+    background-image: url(image/bg-img.png);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box; /* Inclut padding et border dans la largeur/hauteur */
+}
+
+/* Conteneur principal de l'application */
+.todo-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px; /* Coins très arrondis */
+    box-shadow: 0 15px 30px rgba(51, 51, 51); /* Ombre plus prononcée */
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out; /* Animation d'apparition */
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Titre de l'application */
+h1 {
+    font-size: 2.8em;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Conteneur pour l'input et le bouton d'ajout */
+.input-section {
+    display: flex;
+    gap: 15px; /* Espacement entre l'input et le bouton */
+    margin-bottom: 30px;
+}
+
+/* Champ de saisie de tâche */
+#taskInput {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px; /* Coins arrondis */
+    font-size: 1.1em;
+    color: #333;
+    outline: none; /* Supprime l'outline par défaut au focus */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#taskInput::placeholder {
+    color: #aaa;
+}
+
+#taskInput:focus {
+    border-color: #007bff; /* Bordure bleue au focus */
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); /* Ombre douce au focus */
+}
+
+/* Bouton d'ajout de tâche */
+#addTaskBtn {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3); /* Ombre pour le bouton */
+}
+
+#addTaskBtn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Léger effet de soulèvement */
+}
+
+#addTaskBtn:active {
+    transform: translateY(0); /* Retour à la position normale au clic */
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.4);
+}
+
+/* Liste des tâches */
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Élément de tâche individuel */
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #eae3e3;
+    padding: 15px 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease-in-out;
+    border-left: 5px solid #007bff; /* Bordure colorée à gauche */
+}
+
+/* Style pour les tâches complétées */
+.task-item.completed {
+    background-color: #e6ffe6; /* Fond plus clair pour les tâches terminées */
+    border-left-color: #28a745; /* Bordure verte pour les tâches terminées */
+    opacity: 0.8;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through; /* Texte barré */
+    color: #888; /* Couleur de texte grisée */
+}
+
+/* Texte de la tâche */
+.task-text {
+    flex-grow: 1;
+    font-size: 1.1em;
+    color: #333;
+    text-align: left;
+    word-break: break-word; /* Casse les longs mots */
+    padding-right: 10px; /* Espace avant les boutons */
+}
+
+/* Conteneur des boutons d'action */
+.task-actions {
+    display: flex;
+    gap: 10px; /* Espacement entre les boutons d'action */
+}
+
+/* Styles des boutons d'action (compléter, supprimer) */
+.action-btn {
+    background-color: #f0f0f0;
+    border: none;
+    border-radius: 50%; /* Boutons ronds */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    outline: none;
+}
+
+.action-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Bouton compléter */
+.complete-btn {
+    color: #28a745; /* Icône verte */
+}
+.complete-btn:hover {
+    background-color: #28a745;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Bouton supprimer */
+.delete-btn {
+    color: #dc3545; /* Icône rouge */
+}
+.delete-btn:hover {
+    background-color: #dc3545;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Responsive design pour les petits écrans */
+@media (max-width: 600px) {
+    .todo-container {
+        padding: 25px;
+        border-radius: 15px;
+    }
+    h1 {
+        font-size: 2.2em;
+        margin-bottom: 20px;
+    }
+    .input-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #addTaskBtn {
+        width: 100%;
+    }
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+    .task-text {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end; /* Aligne les boutons à droite */
+    }
+}
